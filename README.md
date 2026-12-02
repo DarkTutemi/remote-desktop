@@ -1,182 +1,177 @@
+# Remote Desktop (RustDesk Fork)
+
 <p align="center">
-  <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
-  <a href="#raw-steps-to-build">Build</a> •
-  <a href="#how-to-build-with-docker">Docker</a> •
-  <a href="#file-structure">Structure</a> •
-  <a href="#screenshots">Screenshots</a><br>
-  [<a href="docs/README-UA.md">Українська</a>] | [<a href="docs/README-CS.md">česky</a>] | [<a href="docs/README-ZH.md">中文</a>] | [<a href="docs/README-HU.md">Magyar</a>] | [<a href="docs/README-ES.md">Español</a>] | [<a href="docs/README-FA.md">فارسی</a>] | [<a href="docs/README-FR.md">Français</a>] | [<a href="docs/README-DE.md">Deutsch</a>] | [<a href="docs/README-PL.md">Polski</a>] | [<a href="docs/README-ID.md">Indonesian</a>] | [<a href="docs/README-FI.md">Suomi</a>] | [<a href="docs/README-ML.md">മലയാളം</a>] | [<a href="docs/README-JP.md">日本語</a>] | [<a href="docs/README-NL.md">Nederlands</a>] | [<a href="docs/README-IT.md">Italiano</a>] | [<a href="docs/README-RU.md">Русский</a>] | [<a href="docs/README-PTPT.md">Português (Portugal)</a>] | [<a href="docs/README-PTBR.md">Português (Brasil)</a>] | [<a href="docs/README-EO.md">Esperanto</a>] | [<a href="docs/README-KR.md">한국어</a>] | [<a href="docs/README-AR.md">العربي</a>] | [<a href="docs/README-VN.md">Tiếng Việt</a>] | [<a href="docs/README-DA.md">Dansk</a>] | [<a href="docs/README-GR.md">Ελληνικά</a>] | [<a href="docs/README-TR.md">Türkçe</a>] | [<a href="docs/README-NO.md">Norsk</a>] | [<a href="docs/README-RO.md">Română</a>]<br>
-  <b>We need your help to translate this README, <a href="https://github.com/rustdesk/rustdesk/tree/master/src/lang">RustDesk UI</a> and <a href="https://github.com/rustdesk/doc.rustdesk.com">RustDesk Doc</a> to your native language</b>
+  <img src="res/logo-header.svg" alt="RustDesk - Remote Desktop"><br>
+  <b>Giải pháp điều khiển máy tính từ xa mã nguồn mở viết bằng Rust & Flutter / Sciter</b>
 </p>
 
-> [!Caution]
-> **Misuse Disclaimer:** <br>
-> The developers of RustDesk do not condone or support any unethical or illegal use of this software. Misuse, such as unauthorized access, control or invasion of privacy, is strictly against our guidelines. The authors are not responsible for any misuse of the application.
+> [!NOTE]
+> Repository này được thiết lập và tùy chỉnh dựa trên mã nguồn mở [RustDesk](https://github.com/rustdesk/rustdesk), kèm hướng dẫn chi tiết cài đặt môi trường, biên dịch (build) trên Windows và sử dụng điều khiển từ xa qua máy tính / điện thoại Android.
 
+---
 
-Chat with us: [Discord](https://discord.gg/nDceKgxnkV) | [Twitter](https://twitter.com/rustdesk) | [Reddit](https://www.reddit.com/r/rustdesk) | [YouTube](https://www.youtube.com/@rustdesk)
+## Mục lục
 
-[![RustDesk Server Pro](https://img.shields.io/badge/RustDesk%20Server%20Pro-Advanced%20Features-blue)](https://rustdesk.com/pricing.html)
+1. [Tính năng chính](#tính-năng-chính)
+2. [Cấu trúc thư mục](#cấu-trúc-thư-mục)
+3. [Yêu cầu & Cài đặt môi trường (Windows)](#yêu-cầu--cài-đặt-môi-trường-windows)
+4. [Hướng dẫn Build chi tiết](#hướng-dẫn-build-chi-tiết)
+   - [Cách 1: Build bản Sciter (Nhanh gọn, 1 file `.exe` độc lập)](#cách-1-build-bản-sciter-nhanh-gọn-1-file-exe-độc-lập)
+   - [Cách 2: Build bản Flutter (Giao diện Desktop hiện đại)](#cách-2-build-bản-flutter-giao-diện-desktop-hiện-đại)
+5. [Hướng dẫn sử dụng & Kết nối từ điện thoại Android](#hướng-dẫn-sử-dụng--kết-nối-từ-điện-thoại-android)
+6. [Xử lý lỗi thường gặp](#xử-lý-lỗi-thường-gặp)
+7. [Giấy phép](#giấy-phép)
 
-Yet another remote desktop solution, written in Rust. Works out of the box with no configuration required. You have full control of your data, with no concerns about security. You can use our rendezvous/relay server, [set up your own](https://rustdesk.com/server), or [write your own rendezvous/relay server](https://github.com/rustdesk/rustdesk-server-demo).
+---
 
-![image](https://user-images.githubusercontent.com/71636191/171661982-430285f0-2e12-4b1d-9957-4a58e375304d.png)
+## Tính năng chính
 
-RustDesk welcomes contribution from everyone. See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for help getting started.
+- **Hoạt động ngay không cần cấu hình phức tạp**: Kết nối P2P (TCP hole punching) hoặc qua Relay Server.
+- **Toàn quyền kiểm soát dữ liệu**: Hỗ trợ dùng máy chủ mặc định hoặc tự triển khai `rustdesk-server` riêng.
+- **Đa nền tảng**: Điều khiển giữa Windows, Linux, macOS, Android và iOS.
+- **Truyền tải tệp tin, âm thanh, clipboard**: Hỗ trợ copy/paste, truyền file hai chiều, chuyển tiếp cổng (TCP tunneling).
+- **Mã hóa đầu cuối**: Bảo mật kết nối bằng `libsodium`.
 
-[**FAQ**](https://github.com/rustdesk/rustdesk/wiki/FAQ)
+---
 
-[**BINARY DOWNLOAD**](https://github.com/rustdesk/rustdesk/releases)
+## Cấu trúc thư mục
 
-[**NIGHTLY BUILD**](https://github.com/rustdesk/rustdesk/releases/tag/nightly)
+| Thành phần | Mô tả |
+|---|---|
+| [`src/`](src) | Mã nguồn chính của ứng dụng Rust |
+| [`src/server/`](src/server) | Xử lý dịch vụ âm thanh, clipboard, input, video và kết nối mạng |
+| [`src/platform/`](src/platform) | Mã nguồn đặc thù theo từng hệ điều hành (Windows / Linux / macOS) |
+| [`src/ui/`](src/ui) | Giao diện Sciter (HTML / CSS / TIScript) |
+| [`src/client.rs`](src/client.rs) | Khởi tạo và quản lý phiên kết nối tới máy đích |
+| [`src/rendezvous_mediator.rs`](src/rendezvous_mediator.rs) | Giao tiếp với `rustdesk-server` để định tuyến kết nối trực tiếp hoặc relay |
+| [`flutter/`](flutter) | Giao diện Flutter cho Desktop và Mobile (bao gồm mã nguồn Android tại `flutter/android`) |
+| [`libs/hbb_common`](libs/hbb_common) | Git submodule dùng chung với server: codec, config, TCP/UDP wrapper |
+| [`libs/base`](libs/base) | Protobuf, xử lý file transfer, bàn phím và cấu hình phía client |
+| [`libs/scrap`](libs/scrap) | Thu hình màn hình (screen capture) |
+| [`libs/enigo`](libs/enigo) | Giả lập thao tác chuột và bàn phím đa nền tảng |
+| [`libs/clipboard`](libs/clipboard) | Đồng bộ clipboard và copy/paste tệp tin |
+| [`res/`](res) | Tài nguyên, icon, script đóng gói (`inline-sciter.py`, cấu hình vcpkg) |
 
-[<img src="https://f-droid.org/badge/get-it-on.png"
-    alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/en/packages/com.carriez.flutter_hbb)
-[<img src="https://flathub.org/api/badge?svg&locale=en"
-    alt="Get it on Flathub"
-    height="80">](https://flathub.org/apps/com.rustdesk.RustDesk)
+---
 
-## Dependencies
+## Yêu cầu & Cài đặt môi trường (Windows)
 
-Desktop versions use Flutter or Sciter (deprecated) for GUI. This tutorial is for Sciter only, since it is easier and more friendly to start. Check out our [CI](https://github.com/rustdesk/rustdesk/blob/master/.github/workflows/flutter-build.yml) for building the Flutter version.
+### 1. Clone mã nguồn (kèm submodule)
 
-Please download Sciter dynamic library yourself.
-
-[Windows](https://raw.githubusercontent.com/c-smile/sciter-sdk/master/bin.win/x64/sciter.dll) |
-[Linux](https://raw.githubusercontent.com/c-smile/sciter-sdk/master/bin.lnx/x64/libsciter-gtk.so) |
-[macOS](https://raw.githubusercontent.com/c-smile/sciter-sdk/master/bin.osx/libsciter.dylib)
-
-## Raw Steps to build
-
-- Prepare your Rust development env and C++ build env
-
-- Install [vcpkg](https://github.com/microsoft/vcpkg), and set `VCPKG_ROOT` env variable correctly
-
-  - Windows: vcpkg install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
-  - Linux/macOS: vcpkg install libvpx libyuv opus aom
-
-- run `cargo run`
-
-## [Build](https://rustdesk.com/docs/en/dev/build/)
-
-## How to Build on Linux
-
-### Ubuntu 18 (Debian 10)
-
-```sh
-sudo apt install -y zip g++ gcc git curl wget nasm yasm libgtk-3-dev clang libxcb-randr0-dev libxdo-dev \
-        libxfixes-dev libxcb-shape0-dev libxcb-xfixes0-dev libasound2-dev libpulse-dev cmake make \
-        libclang-dev ninja-build libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+```powershell
+git clone --recurse-submodules https://github.com/DarkTutemi/remote-desktop.git
+cd remote-desktop
 ```
 
-### openSUSE Tumbleweed
+Nếu đã clone mà quên `--recurse-submodules`, chạy lệnh sau để kéo submodule:
 
-```sh
-sudo zypper install gcc-c++ git curl wget nasm yasm gcc gtk3-devel clang libxcb-devel libXfixes-devel cmake alsa-lib-devel gstreamer-devel gstreamer-plugins-base-devel xdotool-devel
-```
-
-### Fedora 28 (CentOS 8)
-
-```sh
-sudo yum -y install gcc-c++ git curl wget nasm yasm gcc gtk3-devel clang libxcb-devel libxdo-devel libXfixes-devel pulseaudio-libs-devel cmake alsa-lib-devel gstreamer1-devel gstreamer1-plugins-base-devel
-```
-
-### Arch (Manjaro)
-
-```sh
-sudo pacman -Syu --needed unzip git cmake gcc curl wget yasm nasm zip make pkg-config clang gtk3 xdotool libxcb libxfixes alsa-lib pipewire
-```
-
-### Install vcpkg
-
-```sh
-git clone https://github.com/microsoft/vcpkg
-cd vcpkg
-git checkout 2023.04.15
-cd ..
-vcpkg/bootstrap-vcpkg.sh
-export VCPKG_ROOT=$HOME/vcpkg
-vcpkg/vcpkg install libvpx libyuv opus aom
-```
-
-### Fix libvpx (For Fedora)
-
-```sh
-cd vcpkg/buildtrees/libvpx/src
-cd *
-./configure
-sed -i 's/CFLAGS+=-I/CFLAGS+=-fPIC -I/g' Makefile
-sed -i 's/CXXFLAGS+=-I/CXXFLAGS+=-fPIC -I/g' Makefile
-make
-cp libvpx.a $HOME/vcpkg/installed/x64-linux/lib/
-cd
-```
-
-### Build
-
-```sh
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-source $HOME/.cargo/env
-git clone --recurse-submodules https://github.com/rustdesk/rustdesk
-cd rustdesk
-mkdir -p target/debug
-wget https://raw.githubusercontent.com/c-smile/sciter-sdk/master/bin.lnx/x64/libsciter-gtk.so
-mv libsciter-gtk.so target/debug
-VCPKG_ROOT=$HOME/vcpkg cargo run
-```
-
-## How to build with Docker
-
-Begin by cloning the repository and building the Docker container:
-
-```sh
-git clone https://github.com/rustdesk/rustdesk
-cd rustdesk
+```powershell
 git submodule update --init --recursive
-docker build -t "rustdesk-builder" .
 ```
 
-Then, each time you need to build the application, run the following command:
+### 2. Cài đặt các công cụ bắt buộc
 
-```sh
-docker run --rm -it -v $PWD:/home/user/rustdesk -v rustdesk-git-cache:/home/user/.cargo/git -v rustdesk-registry-cache:/home/user/.cargo/registry -e PUID="$(id -u)" -e PGID="$(id -g)" rustdesk-builder
-```
+1. **Visual Studio 2022 Build Tools (C++)**:
+   - Cài workload **Desktop development with C++** (`Microsoft.VisualStudio.Workload.VCTools`) và **ATL** (`Microsoft.VisualStudio.Component.VC.ATL`) kèm Windows SDK.
+2. **Rust Toolchain (`rustup`)**:
+   - Cài đặt qua `rustup-init.exe` với target `x86_64-pc-windows-msvc` (hỗ trợ `stable` hoặc `1.75.0`).
+3. **LLVM / Clang (dành cho `rust-bindgen`)**:
+   - Cài đặt LLVM 15.0.6 và thiết lập biến môi trường:
+     ```powershell
+     LIBCLANG_PATH=<đường_dẫn_LLVM>\bin
+     LLVM_PATH=<đường_dẫn_LLVM>
+     ```
+4. **CMake, Ninja & NASM**:
+   - Cài `CMake`, `Ninja`, `NASM` và thêm vào biến môi trường `PATH`.
+5. **vcpkg & các thư viện codec C++**:
+   - Clone và bootstrap `vcpkg` theo đúng commit baseline trong `vcpkg.json` (`9e593bb18ea69cc5095e012465dcd675a822ed0d`), đặt biến môi trường `VCPKG_ROOT=<đường_dẫn_vcpkg>`.
+   - Cài đặt các thư viện tĩnh cần thiết:
+     ```powershell
+     vcpkg install libvpx:x64-windows-static libyuv:x64-windows-static opus:x64-windows-static aom:x64-windows-static
+     ```
+   - *(Tùy chọn)* Nếu muốn build với cờ `--hwcodec` (mã hóa phần cứng NVENC/QSV/AMF), cần cài thêm gói `ffmpeg` qua `vcpkg` theo `vcpkg.json`.
 
-Note that the first build may take longer before dependencies are cached, subsequent builds will be faster. Additionally, if you need to specify different arguments to the build command, you may do so at the end of the command in the `<OPTIONAL-ARGS>` position. For instance, if you wanted to build an optimized release version, you would run the command above followed by `--release`. The resulting executable will be available in the target folder on your system, and can be run with:
+---
 
-```sh
-target/debug/rustdesk
-```
+## Hướng dẫn Build chi tiết
 
-Or, if you're running a release executable:
+### Cách 1: Build bản Sciter (Nhanh gọn, 1 file `.exe` độc lập)
 
-```sh
-target/release/rustdesk
-```
+1. **Tải `sciter.dll` (x64)** đặt vào thư mục `target\release\` (hoặc `target\debug\`):
+   - Link tải: `https://raw.githubusercontent.com/c-smile/sciter-sdk/master/bin.win/x64/sciter.dll`
+2. **Nhúng giao diện HTML/CSS/TIScript vào mã nguồn Rust**:
+   > Quan trọng: Nếu bỏ qua bước này và thiếu `--features inline`, file `.exe` sẽ bị trắng màn hình khi chạy ngoài thư mục gốc.
+   ```powershell
+   python res/inline-sciter.py
+   ```
+3. **Biên dịch bản Release**:
+   ```powershell
+   cargo build --release --bin rustdesk --features inline
+   ```
+4. **Kết quả**:
+   - File chạy nằm tại `target\release\rustdesk.exe` (cần đi kèm `sciter.dll` cùng thư mục).
 
-Please ensure that you run these commands from the root of the RustDesk repository, or the application may not find the required resources. Also note that other cargo subcommands such as `install` or `run` are not currently supported via this method as they would install or run the program inside the container instead of the host.
+---
 
-## File Structure
+### Cách 2: Build bản Flutter (Giao diện Desktop hiện đại)
 
-- **[libs/hbb_common](https://github.com/rustdesk/rustdesk/tree/master/libs/hbb_common)**: video codec, config, tcp/udp wrapper, and some other utility functions shared with the server
-- **[libs/base](https://github.com/rustdesk/rustdesk/tree/master/libs/base)**: protobuf, fs functions for file transfer, keyboard and platform code used only by this app
-- **[libs/scrap](https://github.com/rustdesk/rustdesk/tree/master/libs/scrap)**: screen capture
-- **[libs/enigo](https://github.com/rustdesk/rustdesk/tree/master/libs/enigo)**: platform specific keyboard/mouse control
-- **[libs/clipboard](https://github.com/rustdesk/rustdesk/tree/master/libs/clipboard)**: file copy and paste implementation for Windows, Linux, macOS.
-- **[src/ui](https://github.com/rustdesk/rustdesk/tree/master/src/ui)**: obsolete Sciter UI (deprecated)
-- **[src/server](https://github.com/rustdesk/rustdesk/tree/master/src/server)**: audio/clipboard/input/video services, and network connections
-- **[src/client.rs](https://github.com/rustdesk/rustdesk/tree/master/src/client.rs)**: start a peer connection
-- **[src/rendezvous_mediator.rs](https://github.com/rustdesk/rustdesk/tree/master/src/rendezvous_mediator.rs)**: Communicate with [rustdesk-server](https://github.com/rustdesk/rustdesk-server), wait for remote direct (TCP hole punching) or relayed connection
-- **[src/platform](https://github.com/rustdesk/rustdesk/tree/master/src/platform)**: platform specific code
-- **[flutter](https://github.com/rustdesk/rustdesk/tree/master/flutter)**: Flutter code for desktop and mobile
+1. **Bật Developer Mode trên Windows**:
+   - Flutter Windows cần quyền tạo symlink cho plugin (`Settings -> System -> For developers -> Developer Mode: On`).
+2. **Cài đặt Flutter SDK `3.24.5`**:
+   - Chạy `flutter precache --windows`.
+   - Tải và thay thế custom Flutter engine của RustDesk (`windows-x64-release.zip` từ `rustdesk/engine`) vào `flutter\bin\cache\artifacts\engine\windows-x64-release\`.
+   - Áp dụng bản vá dropdown filter:
+     ```powershell
+     git -C <FLUTTER_ROOT> apply .github/patches/flutter_3.24.4_dropdown_menu_enableFilter.diff
+     ```
+3. **Sinh các tệp cầu nối FFI (`flutter_rust_bridge`)**:
+   - Cài công cụ:
+     ```powershell
+     cargo install cargo-expand --version 1.0.95 --locked
+     cargo install flutter_rust_bridge_codegen --version 1.80.1 --features "uuid" --locked
+     ```
+   - Chạy `flutter pub get` trong thư mục `flutter\`, sau đó sinh bridge:
+     ```powershell
+     flutter_rust_bridge_codegen --rust-input ./src/flutter_ffi.rs --dart-output ./flutter/lib/generated_bridge.dart --c-output ./flutter/macos/Runner/bridge_generated.h --llvm-path <đường_dẫn_LLVM>
+     ```
+4. **Build đóng gói Windows**:
+   ```powershell
+   python build.py --portable --flutter --skip-portable-pack
+   ```
+   - Sản phẩm sau khi build nằm tại: `flutter\build\windows\x64\runner\Release\`.
 
-## Screenshots
+---
 
-![Connection Manager](https://github.com/rustdesk/rustdesk/assets/28412477/db82d4e7-c4bc-4823-8e6f-6af7eadf7651)
+## Hướng dẫn sử dụng & Kết nối từ điện thoại Android
 
-![Connected to a Windows PC](https://github.com/rustdesk/rustdesk/assets/28412477/9baa91e9-3362-4d06-aa1a-7518edcbd7ea)
+### Trên máy tính Windows (Máy nhận điều khiển)
+1. Mở `rustdesk.exe`.
+2. Chờ biểu tượng trạng thái góc dưới chuyển sang màu xanh (**Ready**).
+3. Ghi lại **ID** (dãy 9–10 chữ số) và **One-time password** (mật khẩu một lần) ở khung bên trái.
+4. *(Khuyên dùng)* Nếu muốn điều khiển được các hộp thoại **UAC (Run as Administrator)** hoặc khi máy tính đang ở màn hình khóa, bấm nút **Install** màu hồng ở góc dưới bên trái để cài RustDesk thành dịch vụ hệ thống.
 
-![File Transfer](https://github.com/rustdesk/rustdesk/assets/28412477/39511ad3-aa9a-4f8c-8947-1cce286a46ad)
+### Trên điện thoại Android (Máy điều khiển)
+1. Cài ứng dụng **RustDesk** trên Google Play Store hoặc tải file `.apk` chính thức từ [RustDesk Releases](https://github.com/rustdesk/rustdesk/releases).
+2. Mở ứng dụng trên điện thoại, nhập **ID** của máy tính vào ô **Enter remote ID** (viết liền không dấu cách) rồi bấm **Connect**.
+3. Nhập **One-time password** hiển thị trên máy tính và bấm **OK** để bắt đầu điều khiển.
 
-![TCP Tunneling](https://github.com/rustdesk/rustdesk/assets/28412477/78e8708f-e87e-4570-8373-1360033ea6c5)
+---
 
+## Xử lý lỗi thường gặp
+
+- **Cửa sổ ứng dụng bị trắng xóa khi mở `rustdesk.exe` (bản Sciter)**:
+  - Nguyên nhân: Build thiếu `--features inline` và chưa chạy `python res/inline-sciter.py`, khiến chương trình tìm `src/ui/index.html` theo đường dẫn tương đối.
+  - Khắc phục: Chạy `python res/inline-sciter.py` rồi build lại với `--features inline`.
+- **Lỗi `Cannot open include file: 'libavcodec/avcodec.h'`**:
+  - Nguyên nhân: Bật cờ `--hwcodec` khi `vcpkg` chưa cài gói `ffmpeg`.
+  - Khắc phục: Bỏ cờ `--hwcodec` nếu chỉ dùng codec phần mềm (`libvpx`, `aom`, `opus`), hoặc cài thêm `ffmpeg` qua `vcpkg`.
+- **Lỗi `Building with plugins requires symlink support` khi build Flutter**:
+  - Khắc phục: Bật **Developer Mode** trong Windows Settings (`ms-settings:developers`).
+- **Lỗi `ffigen` không tìm thấy `libclang.dll`**:
+  - Khắc phục: Đảm bảo đã cài LLVM và truyền tham số `--llvm-path <đường_dẫn_LLVM>` khi chạy `flutter_rust_bridge_codegen`.
+
+---
+
+## Giấy phép
+
+Dự án tuân theo giấy phép **AGPL-3.0** — xem chi tiết tại tệp [LICENCE](LICENCE).
